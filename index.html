@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow AI - Your Intelligent Habit Companion</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌊 HabitFlow AI</h1>
+                <p class="subtitle">Your intelligent habit companion</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-value" id="streak-days">0</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-value" id="total-habits">0</span>
+                    <span class="stat-label">Habits</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mood Tracker -->
+            <section class="section mood-section">
+                <h2>😊 How are you today?</h2>
+                <div class="mood-selector" id="mood-selector">
+                    <button class="mood-btn" data-mood="5">😄</button>
+                    <button class="mood-btn" data-mood="4">🙂</button>
+                    <button class="mood-btn" data-mood="3">😐</button>
+                    <button class="mood-btn" data-mood="2">😔</button>
+                    <button class="mood-btn" data-mood="1">😢</button>
+                </div>
+                <textarea class="mood-note" id="mood-note" placeholder="How do you feel today? (optional)"></textarea>
+            </section>
+
+            <!-- Habit List -->
+            <section class="section habits-section">
+                <div class="section-header">
+                    <h2>📋 Today's Habits</h2>
+                    <button class="btn btn-primary" id="add-habit-btn">+ Add Habit</button>
+                </div>
+
+                <div class="habits-container" id="habits-container">
+                    <div class="empty-state">
+                        <p>No habits yet. Add your first habit to start! 🚀</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights -->
+            <section class="section ai-section">
+                <h2>🤖 AI Insights</h2>
+                <div class="insights-container" id="insights-container">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Analyzing your habits...</p>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="refresh-insights">🔄 Refresh Insights</button>
+            </section>
+
+            <!-- Achievements -->
+            <section class="section achievements-section">
+                <h2>🏆 Achievements</h2>
+                <div class="achievements-grid" id="achievements-grid">
+                    <div class="achievement-card locked" data-achievement="first-habit">
+                        <div class="achievement-icon">🌟</div>
+                        <h3>First Step</h3>
+                        <p>Create your first habit</p>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="week-streak">
+                        <div class="achievement-icon">🔥</div>
+                        <h3>Week Warrior</h3>
+                        <p>7-day streak</p>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="month-streak">
+                        <div class="achievement-icon">💎</div>
+                        <h3>Month Master</h3>
+                        <p>30-day streak</p>
+                    </div>
+                    <div class="achievement-card locked" data-achievement="perfect-day">
+                        <div class="achievement-icon">✨</div>
+                        <h3>Perfect Day</h3>
+                        <p>Complete all habits in a day</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Chart -->
+            <section class="section progress-section">
+                <h2>📊 Progress</h2>
+                <div class="progress-chart" id="progress-chart">
+                    <canvas id="progress-canvas"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ using AI | <a href="https://github.com/awesomejerryshen/habitflow-ai" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <!-- Modal for Adding Habit -->
+    <div class="modal" id="habit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Habit</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="habit-form">
+                <div class="form-group">
+                    <label for="habit-name">Habit Name</label>
+                    <input type="text" id="habit-name" required placeholder="e.g., Morning meditation">
+                </div>
+                <div class="form-group">
+                    <label for="habit-emoji">Emoji</label>
+                    <input type="text" id="habit-emoji" maxlength="2" placeholder="🧘" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-goal">Daily Goal (optional)</label>
+                    <input type="text" id="habit-goal" placeholder="e.g., 10 minutes">
+                </div>
+                <div class="form-group">
+                    <label for="habit-category">Category</label>
+                    <select id="habit-category">
+                        <option value="health">🏃 Health</option>
+                        <option value="mind">🧠 Mind</option>
+                        <option value="work">💼 Work</option>
+                        <option value="creativity">🎨 Creativity</option>
+                        <option value="social">👥 Social</option>
+                        <option value="other">✨ Other</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
